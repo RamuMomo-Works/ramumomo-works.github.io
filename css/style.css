@@ -69,6 +69,7 @@ html[data-theme="dark"] {
    ============================================================ */
 
 *, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; }
 
 body {
@@ -122,6 +123,14 @@ ul { margin: 0; }
   border-radius: 999px; padding: 0.3rem 0.9rem; min-height: 36px; cursor: pointer;
 }
 .pill:hover { border-color: var(--accent); }
+a.pill { display: inline-flex; align-items: center; text-decoration: none; }
+
+/* ----- 言語の案内（ブラウザの言語とページの言語が違うとき） ----- */
+.lang-hint {
+  background: var(--surface-2); border-bottom: 1px solid var(--border);
+  font-size: 0.9rem; padding: 8px 0;
+}
+.lang-hint a { font-weight: 700; margin-left: 0.4em; }
 
 .nav {
   display: flex; gap: 2px; margin: 0; padding: 0; list-style: none;
