@@ -114,47 +114,54 @@ window.SITE_DATA = {
   tools: [
     {
       id: "ramu-action",
-      status: "coming",
+      status: "released",
       featured: true,
       name: "Ramu_Action",
       version: "v1.5",
-      image: "",
-      imageAlt: { ja: "", en: "" },
+      image: "images/ramu-action.png",
+      imageAlt: {
+        ja: "OBS用 ショートカットキー・マウス操作表示スクリプトの紹介画像",
+        en: "Promotional image of the OBS shortcut key and mouse display script"
+      },
       tagline: {
-        ja: "OBS向け キー・マウス操作表示ツール",
-        en: "Key and mouse input display for OBS"
+        ja: "【無料】OBS用 ショートカットキー・マウス操作表示スクリプト（VOICEVOX読み上げ対応）",
+        en: "Free OBS script that shows your shortcut keys and mouse actions on screen (with optional VOICEVOX readout)"
       },
       description: {
-        ja: "押したショートカットキーやマウス操作を、OBSの配信・録画画面に文字で表示します。VOICEVOXでの読み上げにも対応しています。BOOTHで配布予定です。",
-        en: "Shows the keyboard shortcuts and mouse actions you perform on your OBS stream or recording. It can also read them aloud with VOICEVOX. Planned for release on BOOTH."
+        ja: "押したショートカットキーやマウス操作を、OBSの配信・録画画面に文字で表示します。解説動画や作業配信で「いま何を押したか」を見せられます。VOICEVOXでの読み上げにも対応しています。BOOTHで無料配布中です。",
+        en: "Shows the keyboard shortcuts and mouse actions you perform as text on your OBS stream or recording, so viewers of tutorials and work streams can see what you pressed. It can also read them aloud with VOICEVOX. Free on BOOTH (the BOOTH page is in Japanese)."
       },
       features: {
         ja: [
-          "Ctrl / Alt / Shift を押しながらの操作を表示（例：Ctrl + K）",
-          "Alt + スクロールや Ctrl + ドラッグなど、マウス操作も表示",
+          "Ctrl / Alt / Shift / Win を押しながらの操作を表示（例：Ctrl + K、Ctrl + Shift + Z）",
+          "Alt + スクロールや Ctrl + ドラッグ、Ctrl + クリックなど、マウス操作も表示",
+          "Delete・BackSpace・Space・Enter を単独でも表示するか選べる",
+          "表示は3秒後にフェードアウトして、自動で消える",
           "「Unknown」など、認識できないキーは表示しない",
-          "VOICEVOXで、押したキーを読み上げ（任意）",
-          "OBSの画面から、一時停止・再開や、日本語／英語の表示切り替えができる"
+          "VOICEVOXで、押したキーを読み上げ（任意）。声だけを配信に乗せる設定にも対応",
+          "OBSの画面から、一時停止・再開（パスワード入力時など）や、日本語／英語の表示切り替えができる"
         ],
         en: [
-          "Shows actions made with Ctrl / Alt / Shift (for example: Ctrl + K)",
-          "Also shows mouse actions such as Alt + scroll and Ctrl + drag",
+          "Shows actions made with Ctrl / Alt / Shift / Win (for example: Ctrl + K, Ctrl + Shift + Z)",
+          "Also shows mouse actions such as Alt + scroll, Ctrl + drag and Ctrl + click",
+          "Choose whether Delete, BackSpace, Space and Enter are shown on their own",
+          "Text fades out after 3 seconds",
           "Ignores unrecognized keys such as \"Unknown\"",
-          "Reads keys aloud with VOICEVOX (optional)",
-          "Pause and resume, and Japanese / English labels, from the OBS settings screen"
+          "Reads keys aloud with VOICEVOX (optional), including a setup that sends only the voice to your stream",
+          "Pause and resume (for example while typing a password), and Japanese / English labels, from the OBS settings screen"
         ]
       },
-      platforms: ["Windows", "OBS Studio", "Python 3.12", "VOICEVOX (optional)"],
+      platforms: ["Windows 11 (64bit)", "OBS Studio", "Python 3.12 (64bit)", "pynput", "VOICEVOX (optional)"],
       price: {
-        ja: "基本無料（任意のご支援版あり・予定）",
-        en: "Free (an optional support edition is planned)"
+        ja: "無料（応援用の有料版 100円・300円・500円もあります。価格による機能の差はありません）",
+        en: "Free (optional support editions at 100, 300 and 500 yen are available; all editions have the same features)"
       },
       notice: {
-        ja: "VOICEVOXの音声を配信や動画で使う場合は、VOICEVOXと各キャラクターの利用規約に従い、クレジット表記が必要です。VOICEVOX本体と音声は同梱していません。",
-        en: "If you use VOICEVOX voices in streams or videos, follow the terms of VOICEVOX and of each character, including the required credit. VOICEVOX itself and its voices are not included."
+        ja: "キー入力を読み取りますが、内容の保存や外部への送信はしません。セキュリティソフトが反応することがあります。VOICEVOXの音声を配信や動画で使う場合は、VOICEVOXと各キャラクターの利用規約に従い、クレジット表記が必要です。VOICEVOX本体と音声は同梱していません。再配布・転載・販売はできません。",
+        en: "It reads your key input, but does not save it or send it anywhere. Security software may react to it. If you use VOICEVOX voices in streams or videos, follow the terms of VOICEVOX and of each character, including the required credit. VOICEVOX itself and its voices are not included. Redistribution, reposting and resale are not allowed."
       },
       links: [
-        { label: { ja: "BOOTHで入手", en: "Get on BOOTH" }, url: "" },
+        { label: { ja: "BOOTHで入手", en: "Get on BOOTH" }, url: "https://ramumomo.booth.pm/items/9059851" },
         { label: { ja: "導入の流れ", en: "Setup overview" }, url: "notes.html#ramu-action-guide" }
       ]
     },
@@ -331,7 +338,7 @@ window.SITE_DATA = {
           "1. Python 3.12 をインストールし、pip で pynput を入れます。",
           "2. OBSの「ツール → スクリプト → Python設定」で、Pythonのフォルダを指定します。",
           "3. 文字を表示するための「テキスト (GDI+)」ソースを作ります。",
-          "4. ramu_action.py をスクリプトとして読み込み、作ったテキストソースを選びます。",
+          "4. hotkey_display.py をスクリプトとして読み込み、作ったテキストソースを選びます。",
           "くわしい手順は、配布物に同梱の「使い方.txt」をご覧ください。",
           "VOICEVOXの音声を配信や動画で使う場合は、VOICEVOXと各キャラクターの利用規約に従い、クレジット表記をお願いします。"
         ],
@@ -340,7 +347,7 @@ window.SITE_DATA = {
           "1. Install Python 3.12 and add pynput with pip.",
           "2. In OBS, open Tools > Scripts > Python Settings and set the Python folder.",
           "3. Create a \"Text (GDI+)\" source to display the text.",
-          "4. Load ramu_action.py as a script and select the text source you created.",
+          "4. Load hotkey_display.py as a script and select the text source you created.",
           "For the full steps, see the \"usage guide\" text file included in the download (written in Japanese).",
           "If you use VOICEVOX voices in streams or videos, please follow the terms of VOICEVOX and of each character, including the credit."
         ]
