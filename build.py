@@ -487,7 +487,7 @@ class Page:
             url = self.safe_url(l.get("url"))
             if url:
                 ext = ' target="_blank" rel="noopener noreferrer"' if url.lower().startswith("https:") else ""
-                links.append(f'<li><a href="{esc(url)}"{ext}>{esc(l.get("label") or k)}</a></li>')
+                links.append(f'<li><a href="{esc(url)}"{ext}>{esc(self.tr(l.get("label")) or k)}</a></li>')
         year = date.today().year
         try:
             start = int(self.D["site"].get("startYear"))
