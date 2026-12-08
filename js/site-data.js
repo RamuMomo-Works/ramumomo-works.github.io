@@ -26,6 +26,7 @@ window.SITE_DATA = {
     author: "RamuMomo",         // 作者名
     defaultLang: "ja",          // 見る人のブラウザの言語がわからないときに表示する言語（"ja" か "en"）
     startYear: 2026,            // フッターの © に出す開始年
+    ogImage: "images/ogp.jpg",  // SNSにURLを貼ったときのカード画像（横1200×縦630。images フォルダに入れる）
     tagline: {
       ja: "個人制作のツールと素材、活動内容を、お届けします。",
       en: "Tools and assets made by an individual creator."
@@ -46,9 +47,10 @@ window.SITE_DATA = {
     youtube: { label: "YouTube", url: "https://www.youtube.com/channel/UCZ0jNLGlaBpfzQAsdtZoNVA" },   // 例："https://www.youtube.com/@〇〇"
     Kick:    { label: "Kick",    url: "https://kick.com/nagi-creative-lab" },    // 使わなければ、空のままで大丈夫です
     Twitch:  { label: "Twitch",  url: "https://twitch.tv/nagi_creative_lab" },    // 使わなければ、空のままで大丈夫です
-    github:  { label: "GitHub",  url: "" },   // 例："https://github.com/〇〇"
+    github:  { label: { ja: "GitHub（このサイト）", en: "GitHub (this site)" }, url: "https://ramumomo-works.github.io/" },
     x:       { label: "X",       url: "https://x.com/NagiCreativeLab" },    // 使わなければ、空のままで大丈夫です
-    Discord: { label: "Discord", url: "https://discord.gg/cmHHpuTSWE" }   // 例："https://www.youtube.com/@〇〇"
+    bluesky: { label: "Bluesky", url: "https://bsky.app/profile/nagi-creative-lab.bsky.social" },
+    Discord: { label: "Discord", url: "https://discord.gg/cmHHpuTSWE" }
   },
 
   /* ----------------------------------------------------------
@@ -309,19 +311,26 @@ window.SITE_DATA = {
       }
     },
     {
-      id: "opening",
+      id: "ramu-action-release",
       date: "2026-10-31",
       category: "news",
-      title: { ja: "サイトを開設しました", en: "The site is open" },
+      title: {
+        ja: "Ramu_Action を BOOTH で無料公開しました",
+        en: "Ramu_Action is now free on BOOTH"
+      },
       body: {
         ja: [
-          "個人制作のツールや素材を紹介・配布するサイトです。",
-          "制作物は、少しずつ追加していきます。"
+          "押したショートカットキーやマウス操作を、OBSの配信・録画画面に文字で表示するスクリプト「Ramu_Action」を、BOOTHで無料公開しました。VOICEVOXでの読み上げにも対応しています。",
+          "導入の流れは、「Ramu_Action の導入の流れ（概要）」をご覧ください。"
         ],
         en: [
-          "This is a site to introduce and share tools and assets I make as an individual.",
-          "I will add my works little by little."
+          "Ramu_Action, an OBS script that shows the shortcut keys and mouse actions you press as text on your stream or recording, is now available for free on BOOTH. It can also read them aloud with VOICEVOX.",
+          "For setup, see \"Ramu_Action: setup overview\"."
         ]
+      },
+      link: {
+        label: { ja: "BOOTHで入手", en: "Get on BOOTH" },
+        url: "https://ramumomo.booth.pm/items/9059851"
       }
     },
     {
@@ -356,6 +365,23 @@ window.SITE_DATA = {
         label: { ja: "TOOLS で Ramu_Action を見る", en: "See Ramu_Action in TOOLS" },
         url: "tools.html#ramu-action"
       }
+    },
+    // 同じ日付の記事は、ここに書いた順に並びます（上ほど先に表示）
+    {
+      id: "opening",
+      date: "2026-10-31",
+      category: "news",
+      title: { ja: "サイトを開設しました", en: "The site is open" },
+      body: {
+        ja: [
+          "個人制作のツールや素材を紹介・配布するサイトです。",
+          "制作物は、少しずつ追加していきます。"
+        ],
+        en: [
+          "This is a site to introduce and share tools and assets I make as an individual.",
+          "I will add my works little by little."
+        ]
+      }
     }
   ],
 
@@ -365,12 +391,14 @@ window.SITE_DATA = {
   about: {
     paragraphs: {
       ja: [
-        "RamuMomo Works は、RamuMomo が個人で運営している制作サイトです。ソフトウェア、ツール、画像素材などを制作し、紹介・配布しています。",
-        "今後も、Pythonツール、画像素材、便利な小物などを、少しずつ増やしていく予定です。"
+        "RamuMomo Works は、RamuMomo（らむもも）が個人で運営している制作サイトです。YouTube と BOOTH では「Nagi's Creative Lab」の名前で活動しています。",
+        "配信や動画づくり、3D制作が「ちょっと便利」になるツールや素材を作って、ここで紹介・配布しています。",
+        "今後も、Pythonツール、Blenderアドオン、画像素材などを、少しずつ増やしていく予定です。"
       ],
       en: [
-        "RamuMomo Works is a creative site run by RamuMomo as an individual. I make software, tools and image assets, and introduce and share them here.",
-        "I plan to keep adding Python tools, image assets and handy little things over time."
+        "RamuMomo Works is a creative site run by RamuMomo as an individual. On YouTube and BOOTH, I go by \"Nagi's Creative Lab\".",
+        "I make tools and assets that make streaming, video making and 3D work a little easier, and introduce and share them here.",
+        "I plan to keep adding Python tools, Blender add-ons and image assets over time."
       ]
     },
     usage: {
