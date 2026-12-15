@@ -28,8 +28,8 @@ window.SITE_DATA = {
     startYear: 2026,            // フッターの © に出す開始年
     ogImage: "images/ogp.jpg",  // SNSにURLを貼ったときのカード画像（横1200×縦630。images フォルダに入れる）
     tagline: {
-      ja: "個人制作のツールと素材、活動内容を、お届けします。",
-      en: "Tools and assets made by an individual creator."
+      ja: "個人制作のゲームとツール、素材、活動内容を、お届けします。",
+      en: "Games, tools and assets made by an individual creator."
     }
   },
 
@@ -58,11 +58,18 @@ window.SITE_DATA = {
      ---------------------------------------------------------- */
   home: {
     lead: {
-      ja: "RamuMomo Works は、個人で制作しているソフトウェア、ツール、画像素材などを紹介・配布するサイトです。配信や動画制作、3D制作で「ちょっと便利」になるものをつくっています。",
-      en: "RamuMomo Works is a site where I introduce and share software, tools and image assets I make as an individual. I make small things that help with streaming, video editing and 3D work."
+      ja: "RamuMomo Works は、個人で制作しているゲーム、ソフトウェア、ツール、画像素材などを紹介・配布するサイトです。配信や動画制作、3D制作で「ちょっと便利」になるものをつくっています。",
+      en: "RamuMomo Works is a site where I introduce and share games, software, tools and image assets I make as an individual. I also make small things that help with streaming, video editing and 3D work."
     },
     // 「活動紹介」の欄です。増やすときは { ... }, のかたまりをコピーして貼り付けます。
     activities: [
+      {
+        title: { ja: "ゲーム", en: "Games" },
+        text: {
+          ja: "『つくりかけの楽園』を制作中です。",
+          en: "I'm making \"The Unfinished Paradise\"."
+        }
+      },
       {
         title: { ja: "Pythonツール", en: "Python tools" },
         text: {
@@ -86,6 +93,94 @@ window.SITE_DATA = {
       }
     ]
   },
+
+  /* ----------------------------------------------------------
+     3-2. GAMES（ゲーム）
+
+        ★ itch.io を公開（Public）にしたら、ここの3か所を書き換えます
+          1. status を "wip" から "released" に
+          2. links の「itch.io で遊ぶ」の url の "" の中に、ゲームのページのURL
+             （下書き用の「シークレットURL」は入れないでください。だれでも入れてしまいます）
+          3. notice の文章を "" に（または、新しいお知らせに）
+
+        TOOLS と違う項目の意味（ほかは TOOLS と同じです）
+          image    … HOME のカードと、SNSにURLを貼ったときの画像（横1200×縦630）
+          visual   … ページのいちばん上の大きな画像（image は動く画像、still は止まった画像）
+          story    … 紹介文。段落ごとに "…" で区切って、カンマでつなぎます
+          gallery  … ゲームの画面。増やすときは { ... }, を1行コピーします（横800×縦500くらい）
+     ---------------------------------------------------------- */
+  games: [
+    {
+      id: "tsukurikake",
+      status: "wip",
+      featured: true,
+      name: { ja: "つくりかけの楽園", en: "The Unfinished Paradise" },
+      image: { ja: "images/tsukurikake-card-ja.jpg", en: "images/tsukurikake-card-en.jpg" },
+      imageAlt: {
+        ja: "『つくりかけの楽園』のゲーム画面。落ち葉の森の中の、小さな家とかまど",
+        en: "The Unfinished Paradise: a small house and a stone stove in a leafy forest"
+      },
+      visual: {
+        image: "images/tsukurikake-home.webp",
+        still: "images/tsukurikake-home-still.jpg",
+        alt: {
+          ja: "落ち葉の森の中に、小さな家とかまどがある風景",
+          en: "A small house and a stone stove in a forest covered with fallen leaves"
+        }
+      },
+      tagline: {
+        ja: "女神様が置いていった楽園の、続きをつくるゲーム",
+        en: "The Goddess left her paradise unfinished. The rest is up to you."
+      },
+      story: {
+        ja: [
+          "女神様がつくっていた楽園は、つくりかけのまま置いていかれてしまいました。",
+          "そこで、続きをつくるために異世界から呼ばれたのが、あなたです。なお、本人の許可はとっていません。"
+        ],
+        en: [
+          "The Goddess was building a paradise... and left it half-finished.",
+          "So she summoned you from another world to finish it. No, she didn't ask first."
+        ]
+      },
+      features: {
+        ja: [
+          "白い下書きのような世界に、少しずつ色がついていく",
+          "ふわふわ飛ぶ「光の玉」が、ヒントやひとことで案内してくれる",
+          "ときどき現れる金色の箱は、女神様のおくりもの",
+          "がんばったあとは、露天風呂でひとやすみ",
+          "日本語と英語に対応"
+        ],
+        en: [
+          "Color slowly returns to a blank, sketched world",
+          "A small floating friend called Little Light guides you with hints and small talk",
+          "Golden boxes that show up now and then are gifts from the Goddess",
+          "Take a break in an open-air hot spring",
+          "Playable in English and Japanese"
+        ]
+      },
+      gallery: [
+        { image: "images/tsukurikake-bath.webp", still: "images/tsukurikake-bath-still.jpg",
+          alt: { ja: "露天風呂につかって、森をながめている画面", en: "Looking out at the forest from an open-air hot spring" },
+          caption: { ja: "露天風呂から見る森", en: "The view from the hot spring" } },
+        { image: "images/tsukurikake-orb-gift.jpg",
+          alt: { ja: "森の中に浮かぶ光の玉と、金色の箱", en: "Little Light floating in the forest near a golden box" },
+          caption: { ja: "光の玉と、女神様のおくりもの", en: "Little Light and a gift from the Goddess" } },
+        { image: "images/tsukurikake-title.jpg",
+          alt: { ja: "『つくりかけの楽園』のタイトル画面", en: "Title screen of the game in Japanese" },
+          caption: { ja: "タイトル画面（開発中のもの）", en: "Title screen (Japanese, in development)" } }
+      ],
+      platforms: ["Windows", { ja: "ブラウザ（パソコン）", en: "Web browser (PC)" }],
+      price: { ja: "", en: "" },
+      notice: {
+        ja: "いまは公開前のテスト中です。まずは itch.io で遊べるようにする予定です。公開したら、ここから遊べるようになります。",
+        en: "The game is being tested before release. It will be playable on itch.io first, and the link will appear here once it is out."
+      },
+      links: [
+        { label: { ja: "itch.io で遊ぶ", en: "Play on itch.io" }, url: "" },
+        { label: { ja: "YouTube で続報を見る", en: "Follow on YouTube" }, url: "https://www.youtube.com/channel/UCZ0jNLGlaBpfzQAsdtZoNVA" }
+      ]
+    }
+  ],
 
   /* ----------------------------------------------------------
      4. TOOLS（ソフトウェア・ツール）
@@ -120,7 +215,7 @@ window.SITE_DATA = {
       featured: true,
       name: "Ramu_Action",
       version: "v1.5",
-      image: "images/ramu-action.png",
+      image: { ja: "images/ramu-action.png", en: "images/ramu-action-en.png" },
       imageAlt: {
         ja: "OBS用 ショートカットキー・マウス操作表示スクリプトの紹介画像",
         en: "Promotional image of the OBS shortcut key and mouse display script"
@@ -286,6 +381,29 @@ window.SITE_DATA = {
      ---------------------------------------------------------- */
   notes: [
     {
+      id: "tsukurikake-wip",
+      date: "2026-12-16",
+      category: "news",
+      title: {
+        ja: "ゲーム『つくりかけの楽園』のページを作りました",
+        en: "A page for my game \"The Unfinished Paradise\""
+      },
+      body: {
+        ja: [
+          "制作中のゲーム『つくりかけの楽園』の紹介ページを作りました。",
+          "いまは公開前のテスト中です。遊べるようになったら、ここでもお知らせします。"
+        ],
+        en: [
+          "I added a page for \"The Unfinished Paradise\", a game I am making.",
+          "It is being tested before release. I will post here when it is ready to play."
+        ]
+      },
+      link: {
+        label: { ja: "GAMES で見る", en: "See it in GAMES" },
+        url: "games.html#tsukurikake"
+      }
+    },
+    {
       id: "stream-assistant-wip",
       date: "2026-11-18",
       category: "news",
@@ -392,12 +510,12 @@ window.SITE_DATA = {
     paragraphs: {
       ja: [
         "RamuMomo Works は、RamuMomo（らむもも）が個人で運営している制作サイトです。YouTube と BOOTH では「Nagi's Creative Lab」の名前で活動しています。",
-        "配信や動画づくり、3D制作が「ちょっと便利」になるツールや素材を作って、ここで紹介・配布しています。",
+        "配信や動画づくり、3D制作が「ちょっと便利」になるツールや素材を作って、ここで紹介・配布しています。ゲーム『つくりかけの楽園』も制作中です。",
         "今後も、Pythonツール、Blenderアドオン、画像素材などを、少しずつ増やしていく予定です。"
       ],
       en: [
         "RamuMomo Works is a creative site run by RamuMomo as an individual. On YouTube and BOOTH, I go by \"Nagi's Creative Lab\".",
-        "I make tools and assets that make streaming, video making and 3D work a little easier, and introduce and share them here.",
+        "I make tools and assets that make streaming, video making and 3D work a little easier, and introduce and share them here. I am also making a game, \"The Unfinished Paradise\".",
         "I plan to keep adding Python tools, Blender add-ons and image assets over time."
       ]
     },

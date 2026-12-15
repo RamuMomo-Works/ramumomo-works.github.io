@@ -250,6 +250,24 @@ a.btn[target="_blank"]::after { content: "\2197"; font-size: 0.85em; }
 }
 .product .actions { margin-top: 6px; }
 
+/* ----- ゲーム（GAMES） ----- */
+.game {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); overflow: hidden; margin-bottom: 24px;
+  scroll-margin-top: 16px;
+}
+.game-visual img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.game-body { padding: 24px 28px 28px; }
+.game .product-head h2 { font-size: clamp(1.5rem, 5vw, 2rem); }
+.game .tagline { font-weight: 700; font-size: 1.08rem; margin-bottom: 0.7em; }
+.game-story { max-width: 42em; }
+.game h3 { font-size: 1.1rem; margin: 30px 0 10px; }
+.game .meta { margin: 26px 0 0; }
+.shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.shots figure { margin: 0; }
+.shots img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 10px; }
+.shots figcaption { margin-top: 6px; color: var(--muted); font-size: 0.88rem; }
+
 /* ----- お知らせ・使い方（NOTES） ----- */
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 8px; }
 .chip {
@@ -296,9 +314,10 @@ a.btn[target="_blank"]::after { content: "\2197"; font-size: 0.85em; }
 @media (max-width: 640px) {
   body { font-size: 15.5px; }
   .nav { justify-content: space-between; }
-  .nav a { padding: 0.6rem 0.5rem; font-size: 0.8rem; letter-spacing: 0.05em; }
+  .nav a { padding: 0.6rem 0.25rem; font-size: 0.76rem; letter-spacing: 0.02em; }
   .hero { padding-top: 40px; }
   .product { grid-template-columns: 1fr; gap: 16px; padding: 16px; }
+  .game-body { padding: 18px 16px 20px; }
   .news-list li { grid-template-columns: 1fr; gap: 0; }
 }
 

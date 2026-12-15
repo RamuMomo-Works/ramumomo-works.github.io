@@ -21,8 +21,8 @@ OUT = ROOT / "_site"
 BASE_URL = "https://ramumomo-works.github.io/"
 
 LANGS = ["ja", "en"]
-PAGES = ["home", "tools", "assets", "about", "notes"]
-FILES = {"home": "index.html", "tools": "tools.html", "assets": "assets.html",
+PAGES = ["home", "games", "tools", "assets", "about", "notes"]
+FILES = {"home": "index.html", "games": "games.html", "tools": "tools.html", "assets": "assets.html",
          "about": "about.html", "notes": "notes.html"}
 LANG_DIR = {"ja": "", "en": "en/"}
 OG_LOCALE = {"ja": "ja_JP", "en": "en_US"}
@@ -259,11 +259,11 @@ class Page:
         return f'<span class="badge badge-{esc(status)}">{self.t(st[status])}</span>'
 
     def thumb(self, it):
-        src = self.safe_image(it.get("image"))
+        src = self.safe_image(self.tr(it.get("image")))
         if src:
             return (f'<div class="thumb"><img src="{esc(src)}" alt="{self.t(it.get("imageAlt"))}" '
                     f'loading="lazy" decoding="async"></div>')
-        initial = (str(it.get("name") or "?")[:1] or "?").upper()
+        initial = (self.tr(it.get("name")) or "?")[:1].upper()
         return f'<div class="thumb"><span class="thumb-initial" aria-hidden="true">{esc(initial)}</span></div>'
 
     def link_button(self, lnk, primary):
@@ -321,15 +321,68 @@ class Page:
 
     def card(self, it, kind):
         pid = self.safe_id(it.get("id"))
-        href = FILES["assets" if kind == "asset" else "tools"] + (f"#{pid}" if pid else "")
+        href = FILES[{"asset": "assets", "game": "games"}.get(kind, "tools")] + (f"#{pid}" if pid else "")
         return "".join([
             '<article class="card">', self.thumb(it), '<div class="body"><div class="card-meta">',
             f'<span class="kind">{esc(self.U["kind"][kind])}</span>', self.badge(it.get("status")), "</div>",
-            f'<h3>{esc(it.get("name", ""))}</h3>',
+            f'<h3>{self.t(it.get("name"))}</h3>',
             f'<p class="card-text">{self.t(it.get("tagline"))}</p>',
             f'<a class="more" href="{esc(href)}">{self.t(self.U.get("details"))}</a>',
             "</div></article>",
         ])
+
+    # ------------------------------------------------ GAMES
+    def picture(self, it, eager=False):
+        """画像。動く画像（image）のほかに、止まった画像（still）があれば、
+        「動きを減らす」設定の人には、止まったほうを見せる"""
+        src = self.safe_image(self.tr(it.get("image")))
+        if not src:
+            return ""
+        still = self.safe_image(self.tr(it.get("still"))) if it.get("still") else None
+        source = f'<source srcset="{esc(still)}" media="(prefers-reduced-motion: reduce)">' if still else ""
+        load = "" if eager else ' loading="lazy"'
+        return (f'<picture>{source}<img src="{esc(src)}" alt="{self.t(it.get("alt"))}" '
+                f'width="800" height="500"{load} decoding="async"></picture>')
+
+    def game(self, it, first):
+        ug = self.U["games"]
+        pid = self.safe_id(it.get("id"))
+        visual = self.picture(it.get("visual") or {}, eager=first)
+        feats = "".join(f"<li>{esc(f)}</li>" for f in self.tr_list(it.get("features")))
+        shots = ""
+        for g in it.get("gallery") or []:
+            pic = self.picture(g)
+            if pic:
+                shots += f'<figure>{pic}<figcaption>{self.t(g.get("caption"))}</figcaption></figure>'
+        meta = ""
+        if it.get("platforms"):
+            tags = "".join(f"<li>{self.t(p)}</li>" for p in it["platforms"])
+            meta += f'<dt>{self.t(self.U.get("platforms"))}</dt><dd><ul class="tags">{tags}</ul></dd>'
+        price = self.tr(it.get("price"))
+        if price:
+            meta += f'<dt>{self.t(self.U.get("price"))}</dt><dd>{esc(price)}</dd>'
+        notice = self.tr(it.get("notice"))
+        links = "".join(self.link_button(l, i == 0) for i, l in enumerate(it.get("links") or []))
+        return "".join([
+            f'<article class="game"{f" id={chr(34)}{pid}{chr(34)}" if pid else ""}>',
+            f'<div class="game-visual">{visual}</div>' if visual else "",
+            '<div class="game-body"><div class="product-head">',
+            f'<h2>{self.t(it.get("name"))}</h2>', self.badge(it.get("status")), "</div>",
+            f'<p class="tagline">{self.t(it.get("tagline"))}</p>',
+            f'<div class="game-story">{self.paragraphs(it.get("story"))}</div>',
+            f'<p class="notice">{esc(notice)}</p>' if notice else "",
+            f'<div class="actions">{links}</div>' if links else "",
+            f'<h3>{self.t(ug.get("features"))}</h3><ul class="features">{feats}</ul>' if feats else "",
+            f'<h3>{self.t(ug.get("gallery"))}</h3><div class="shots">{shots}</div>' if shots else "",
+            f'<dl class="meta">{meta}</dl>' if meta else "",
+            "</div></article>",
+        ])
+
+    def games_page(self):
+        games = self.D.get("games") or []
+        if not games:
+            return self.page_head("games") + f'<p class="empty">{self.t(self.U.get("emptyGames"))}</p>'
+        return self.page_head("games") + "".join(self.game(g, i == 0) for i, g in enumerate(games))
 
     # ------------------------------------------------ NOTES
     def sorted_notes(self):
@@ -379,10 +432,12 @@ class Page:
             f'<p class="hero-lead">{self.t(h.get("lead"))}</p>',
             '<div class="actions">',
             f'<a class="btn btn-primary" href="{FILES["tools"]}">{self.t(uh.get("viewTools"))}</a>',
+            f'<a class="btn" href="{FILES["games"]}">{self.t(uh.get("viewGames"))}</a>',
             f'<a class="btn" href="{FILES["assets"]}">{self.t(uh.get("viewAssets"))}</a>',
             "</div></section>",
         ]
-        items = [(t, "tool") for t in D.get("tools") or [] if t and t.get("featured") is True]
+        items = [(g, "game") for g in D.get("games") or [] if g and g.get("featured") is True]
+        items += [(t, "tool") for t in D.get("tools") or [] if t and t.get("featured") is True]
         items += [(a, "asset") for a in D.get("assets") or [] if a and a.get("featured") is True]
         content = (f'<div class="grid">{"".join(self.card(i, k) for i, k in items)}</div>' if items
                    else f'<p class="empty">{self.t(uh.get("emptyLatest"))}</p>')
@@ -433,6 +488,8 @@ class Page:
 
     def main(self):
         k, D, U = self.key, self.D, self.U
+        if k == "games":
+            return self.games_page()
         if k == "tools":
             return self.product_list("tools", D.get("tools"), U.get("emptyTools"))
         if k == "assets":
@@ -503,11 +560,18 @@ class Page:
     # ------------------------------------------------ ページ全体
     def title(self):
         name = self.D["site"]["name"]
+        games = self.D.get("games") or []
+        if self.key == "games" and games:
+            # 検索で見つかりやすいように、ゲームの名前をページのタイトルに入れる
+            return " / ".join(self.tr(g.get("name")) for g in games) + f" | {name}"
         return name if self.key == "home" else f'{self.U["pages"][self.key]["heading"]} | {name}'
 
     def description(self):
         if self.key == "home":
             return f'{self.tr(self.D["site"].get("tagline"))} {self.tr((self.D.get("home") or {}).get("lead"))}'.strip()
+        games = self.D.get("games") or []
+        if self.key == "games" and games:
+            return f'{self.tr(games[0].get("name"))}: {self.tr(games[0].get("tagline"))} {" ".join(self.tr_list(games[0].get("story")))}'
         return f'{self.tr(self.U["pages"][self.key].get("sub"))} | {self.D["site"]["name"]}'
 
     def render(self):
@@ -515,6 +579,15 @@ class Page:
         alt += f'<link rel="alternate" hreflang="x-default" href="{page_url("ja", self.key)}">\n'
         url = page_url(self.lang, self.key)
         title, desc = esc(self.title()), esc(self.description())
+        og_img = self.D["site"].get("ogImage")
+        games = self.D.get("games") or []
+        if self.key == "games" and games and self.tr(games[0].get("image")):
+            og_img = self.tr(games[0].get("image"))
+        if self.safe_image(og_img):
+            og = (f'<meta property="og:image" content="{esc(BASE_URL + og_img.strip())}">\n'
+                  '<meta name="twitter:card" content="summary_large_image">')
+        else:
+            og = '<meta name="twitter:card" content="summary">'
         return f"""<!DOCTYPE html>
 <!-- このファイルは build.py が自動で作ります。直接編集しても、次の更新で上書きされます。
      内容を変えるときは js/site-data.js を編集してください。 -->
@@ -534,7 +607,7 @@ class Page:
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{url}">
 <meta property="og:locale" content="{OG_LOCALE[self.lang]}">
-<meta name="twitter:card" content="summary">
+{og}
 <link rel="icon" href="{self.up}images/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{self.up}css/style.css">
 <script src="{self.up}js/theme-init.js"></script>

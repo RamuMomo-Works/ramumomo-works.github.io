@@ -17,9 +17,13 @@ window.SITE_UI = {
     toLight: { ja: "ライト", en: "Light" }
   },
 
-  nav: { home: "HOME", tools: "TOOLS", assets: "ASSETS", about: "ABOUT", notes: "NOTES" },
+  nav: { home: "HOME", games: "GAMES", tools: "TOOLS", assets: "ASSETS", about: "ABOUT", notes: "NOTES" },
 
   pages: {
+    games: {
+      heading: "GAMES",
+      sub: { ja: "制作しているゲーム", en: "Games I am making" }
+    },
     tools: {
       heading: "TOOLS",
       sub: { ja: "制作したソフトウェア・ツール", en: "Software and tools I have made" }
@@ -40,6 +44,7 @@ window.SITE_UI = {
 
   home: {
     eyebrow: { ja: "Personal works", en: "Personal works" },
+    viewGames: { ja: "GAMES を見る", en: "View GAMES" },
     viewTools: { ja: "TOOLS を見る", en: "View TOOLS" },
     viewAssets: { ja: "ASSETS を見る", en: "View ASSETS" },
     latestEyebrow: { ja: "Latest works", en: "Latest works" },
@@ -57,12 +62,17 @@ window.SITE_UI = {
     coming: { ja: "公開予定", en: "Coming soon" },
     wip: { ja: "制作中", en: "In progress" }
   },
-  kind: { tool: "TOOL", asset: "ASSET" },
+  games: {
+    features: { ja: "こんなゲームです", en: "What it's like" },
+    gallery: { ja: "ゲームの画面", en: "Screenshots" }
+  },
+  kind: { game: "GAME", tool: "TOOL", asset: "ASSET" },
   details: { ja: "くわしく見る", en: "Details" },
   soon: { ja: "準備中", en: "Coming soon" },
   platforms: { ja: "対応環境", en: "Works with" },
   price: { ja: "価格", en: "Price" },
 
+  emptyGames: { ja: "ゲームは準備中です。", en: "Games are coming soon." },
   emptyTools: { ja: "ツールは準備中です。", en: "Tools are coming soon." },
   emptyAssets: {
     ja: "素材は準備中です。公開までお待ちください。",
