@@ -44,6 +44,7 @@ window.SITE_DATA = {
      ---------------------------------------------------------- */
   links: {
     booth:   { label: "BOOTH",   url: "https://ramumomo.booth.pm/" },   // 例："https://〇〇.booth.pm/"
+    itchio:  { label: "itch.io", url: "https://ramumomo-info.itch.io/the-unfinished-paradise" },
     youtube: { label: "YouTube", url: "https://www.youtube.com/channel/UCZ0jNLGlaBpfzQAsdtZoNVA" },   // 例："https://www.youtube.com/@〇〇"
     Kick:    { label: "Kick",    url: "https://kick.com/nagi-creative-lab" },    // 使わなければ、空のままで大丈夫です
     Twitch:  { label: "Twitch",  url: "https://twitch.tv/nagi_creative_lab" },    // 使わなければ、空のままで大丈夫です
@@ -112,7 +113,7 @@ window.SITE_DATA = {
   games: [
     {
       id: "tsukurikake",
-      status: "wip",
+      status: "released",
       featured: true,
       name: { ja: "つくりかけの楽園", en: "The Unfinished Paradise" },
       image: { ja: "images/tsukurikake-card-ja.jpg", en: "images/tsukurikake-card-en.jpg" },
@@ -172,11 +173,11 @@ window.SITE_DATA = {
       platforms: ["Windows", { ja: "ブラウザ（パソコン）", en: "Web browser (PC)" }],
       price: { ja: "", en: "" },
       notice: {
-        ja: "いまは公開前のテスト中です。まずは itch.io で遊べるようにする予定です。公開したら、ここから遊べるようになります。",
-        en: "The game is being tested before release. It will be playable on itch.io first, and the link will appear here once it is out."
+        ja: "ブラウザでそのまま遊べる版と、Windows用のダウンロード版があります。ダウンロードのボタンは、itch.io のページの下のほうにあります。ダウンロードできるなら、動きがなめらかなWindows版がおすすめです。セーブは、ブラウザ版とWindows版で別々です。ゲームはまだ制作中で、これからも少しずつ広げていきます。",
+        en: "Play it in your browser, or download the Windows version from the button near the bottom of the itch.io page. The Windows version runs more smoothly, so it is recommended if you can download it. Browser and Windows saves are separate. The game is still in development, and more is on the way."
       },
       links: [
-        { label: { ja: "itch.io で遊ぶ", en: "Play on itch.io" }, url: "" },
+        { label: { ja: "itch.io で遊ぶ", en: "Play on itch.io" }, url: "https://ramumomo-info.itch.io/the-unfinished-paradise" },
         { label: { ja: "YouTube で続報を見る", en: "Follow on YouTube" }, url: "https://www.youtube.com/channel/UCZ0jNLGlaBpfzQAsdtZoNVA" }
       ]
     }
