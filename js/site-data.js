@@ -178,7 +178,7 @@ window.SITE_DATA = {
       },
       links: [
         { label: { ja: "itch.io で遊ぶ", en: "Play on itch.io" }, url: "https://ramumomo-info.itch.io/the-unfinished-paradise" },
-        { label: { ja: "YouTube で続報を見る", en: "Follow on YouTube" }, url: "https://www.youtube.com/channel/UCZ0jNLGlaBpfzQAsdtZoNVA" }
+        { label: { ja: "YouTube で続報を見る", en: "Follow on YouTube" }, url: "https://youtube.com/playlist?list=PLcul99XFxb70&si=Sp-qFtyxbjpIlInW" }
       ]
     }
   ],
