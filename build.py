@@ -27,8 +27,59 @@ FILES = {"home": "index.html", "games": "games.html", "tools": "tools.html", "as
 LANG_DIR = {"ja": "", "en": "en/"}
 OG_LOCALE = {"ja": "ja_JP", "en": "en_US"}
 
-CSP = ("default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; "
-       "font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'")
+# Google アナリティクスの測定ID。空（""）にすると、アクセスの計測も ABOUT の説明も無くなる
+GA_ID = "G-0MXBGVBJRV"
+
+_GA_SCRIPT = " https://www.googletagmanager.com" if GA_ID else ""
+_GA_SEND = (" https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com"
+            if GA_ID else "")
+CSP = (f"default-src 'none'; script-src 'self'{_GA_SCRIPT}; style-src 'self'; img-src 'self' data:{_GA_SEND}; "
+       f"font-src 'self'; connect-src {_GA_SEND.strip() or chr(39) + 'none' + chr(39)}; base-uri 'none'; form-action 'none'")
+
+# js/analytics.js として書き出す中身。公開中のサイトでだけ動く（自分のPCで試すときは数えない）
+# 広告用の機能は使わない。EU・イギリス・スイスなどでは Cookie を使わない
+ANALYTICS_JS = """/* build.py が自動で作ります（Google アナリティクス） */
+(function () {
+  if (location.hostname !== "ramumomo-works.github.io") return;
+  var id = "%s";
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  gtag("consent", "default", {
+    ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", analytics_storage: "granted"
+  });
+  gtag("consent", "default", {
+    ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", analytics_storage: "denied",
+    region: ["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT",
+      "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE", "IS", "LI", "NO", "GB", "CH"]
+  });
+  gtag("js", new Date());
+  gtag("config", id, { allow_google_signals: false, allow_ad_personalization_signals: false });
+  var s = document.createElement("script");
+  s.async = true;
+  s.src = "https://www.googletagmanager.com/gtag/js?id=" + id;
+  document.head.appendChild(s);
+})();
+""" % GA_ID
+
+# ABOUT のいちばん下に出す説明（Google の規約で、使っていることを書く必要がある）
+ANALYTICS_NOTE = {
+    "title": {"ja": "アクセス解析について", "en": "Analytics"},
+    "text": {
+        "ja": "このサイトでは、どのページが見られているかを知るために、Google アナリティクスを使っています。"
+              "Cookie などを使って、見られたページやおおまかな地域などの情報を集め、Google に送信します。"
+              "名前やメールアドレスなど、個人を特定する情報は集めていません。"
+              "ブラウザの設定で Cookie を無効にすると、Cookie による情報の収集を止められます。",
+        "en": "This site uses Google Analytics to see which pages are visited. "
+              "It uses cookies and similar technologies to collect information such as pages viewed and approximate "
+              "location, and sends it to Google. It does not collect names, email addresses or other "
+              "information that identifies you. You can stop the use of cookies by disabling them in your browser settings.",
+    },
+    "link": {
+        "label": {"ja": "Google によるデータの使い方", "en": "How Google uses data"},
+        "url": {"ja": "https://policies.google.com/technologies/partner-sites?hl=ja",
+                "en": "https://policies.google.com/technologies/partner-sites?hl=en"},
+    },
+}
 
 
 # ヘッダーに並べるアイコン（site-data.js の links の名前と同じものに付く。大文字・小文字は区別しない）
@@ -498,8 +549,18 @@ class Page:
             f'<section class="section"><div class="section-head"><h2>{self.t(ua.get("usageTitle"))}</h2></div><ul>{usage}</ul></section>',
             f'<section class="section"><div class="section-head"><h2>{self.t(ua.get("linksTitle"))}</h2></div>',
             f'<p>{self.t(ua.get("linksLead"))}</p><ul class="link-list">{links}</ul></section>',
+            self.analytics_note(),
             "</div>",
         ])
+
+    def analytics_note(self):
+        if not GA_ID:
+            return ""
+        n = ANALYTICS_NOTE
+        return (f'<section class="section"><div class="section-head"><h2>{self.t(n["title"])}</h2></div>'
+                f'<p>{self.t(n["text"])}</p>'
+                f'<p><a href="{self.t(n["link"]["url"])}" target="_blank" rel="noopener noreferrer">'
+                f'{self.t(n["link"]["label"])}</a></p></section>')
 
     def main(self):
         k, D, U = self.key, self.D, self.U
@@ -619,6 +680,7 @@ class Page:
                   '<meta name="twitter:card" content="summary_large_image">')
         else:
             og = '<meta name="twitter:card" content="summary">'
+        ga = f'\n<script src="{self.up}js/analytics.js"></script>' if GA_ID else ""
         return f"""<!DOCTYPE html>
 <!-- このファイルは build.py が自動で作ります。直接編集しても、次の更新で上書きされます。
      内容を変えるときは js/site-data.js を編集してください。 -->
@@ -651,7 +713,7 @@ class Page:
 {self.main()}
 </main>
 {self.footer()}
-<script src="{self.up}js/site.js"></script>
+<script src="{self.up}js/site.js"></script>{ga}
 </body>
 </html>
 """
@@ -698,6 +760,8 @@ def main():
     (OUT / "js").mkdir()
     for f in ("site.js", "theme-init.js"):
         shutil.copy2(ROOT / "js" / f, OUT / "js" / f)
+    if GA_ID:
+        (OUT / "js" / "analytics.js").write_text(ANALYTICS_JS, encoding="utf-8")
     (OUT / "en").mkdir()
     for (lang, key), text in pages.items():
         (OUT / LANG_DIR[lang] / FILES[key]).write_text(text, encoding="utf-8")
